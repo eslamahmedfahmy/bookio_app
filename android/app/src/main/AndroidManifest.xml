@@ -1,7 +1,6 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.example.bookio_app">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
    <application
-        android:label="bookio_app"
+        android:label="Bookio"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity
