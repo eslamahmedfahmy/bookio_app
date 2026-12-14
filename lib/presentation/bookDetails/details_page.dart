@@ -1,7 +1,7 @@
 import 'package:animated_text_kit/animated_text_kit.dart';
 import 'package:bookio_app/models/models.dart';
 import 'package:bookio_app/shared/functions.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 
 class DetailsScreen extends StatefulWidget {
@@ -79,7 +79,7 @@ class _DetailsScreenState extends State<DetailsScreen>
                   'tag',
                   Text(widget.book.name,
                       style: TextStyle(
-                          color: Colors.white.withOpacity(0.9),
+                          color: Colors.white.withValues(alpha: 0.9),
                           fontWeight: FontWeight.bold,
                           fontSize: 28))),
               const SizedBox(height: 5),

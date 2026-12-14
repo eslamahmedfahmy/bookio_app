@@ -2,7 +2,7 @@ import 'dart:math';
 import 'package:bookio_app/data/local_data.dart';
 import 'package:bookio_app/presentation/bookDetails/details_page.dart';
 import 'package:bookio_app/shared/functions.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({Key? key}) : super(key: key);
@@ -79,12 +79,14 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
   }
 
   Widget _itemBuilder(context, index, value) {
-    return Padding(
+    // Scrollable: the card, the details and the chips together are taller than a
+    // phone screen, and the fixed Column with a Spacer overflowed by 28 pixels.
+    return SingleChildScrollView(
         padding: const EdgeInsets.symmetric(horizontal: 35.0, vertical: 20),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           _bookWidget(context, index, value),
           _bookDetailWidget(index),
-          const Spacer(),
+          const SizedBox(height: 12),
           _bottomChipsWidget()
         ]));
   }
@@ -142,7 +144,9 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
 
   //Bottom Widgets
   Widget _bottomChipsWidget() {
-    return Row(children: [
+    // Wrap, not Row: the two chips together are wider than the space this sits
+    // in on a phone, and the Row overflowed by 230 pixels.
+    return Wrap(spacing: 10, runSpacing: 8, children: [
       Container(
           padding: const EdgeInsets.all(10),
           margin: const EdgeInsets.only(bottom: 25),
@@ -151,7 +155,6 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
               borderRadius: BorderRadius.circular(25)),
           child: const Text('Children\'s Fiction',
               style: TextStyle(color: Colors.black))),
-      const SizedBox(width: 10),
       Container(
           padding: const EdgeInsets.all(10),
           margin: const EdgeInsets.only(bottom: 25),
