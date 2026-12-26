@@ -72,7 +72,6 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
           return PageView.builder(
               controller: _controller,
               itemCount: books.length,
-              onPageChanged: _onPageChanged,
               itemBuilder: (context, index) =>
                   _itemBuilder(context, index, value));
         });
@@ -94,29 +93,34 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
   Widget _bookWidget(context, int index, double value) {
     final w = MediaQuery.of(context).size.width;
     final h = MediaQuery.of(context).size.height;
-    //here we get the value scrolled from page to determine rotation
-    double diff = index - value;
-    //here we used fraction power to scale the difference to be greater
-    double rotation =1.3 * pow(diff, 0.25);
+    final offset = index - value;
+    // Ease the rotation magnitude without raising a negative number to a
+    // fractional power. Keep the sign so covers tilt in opposite directions.
+    final rotation = 1.3 * offset.sign * pow(offset.abs(), 0.25);
     return Align(
         alignment: Alignment.center,
         child: InkWell(
-            onTap: () => _opedDetailsPage(index),
+            onTap: () => _openDetailsPage(index),
             child: AnimatedBuilder(
                 animation: _animation,
                 builder: (context, child) {
                   return Transform.scale(
                       scale: _animation.value,
-                      child: Card(
+                      child: Transform(
+                        key: ValueKey('cover-rotation-$index'),
+                        alignment: Alignment.center,
+                        transform: Matrix4.rotationY(rotation),
+                        child: Card(
                           margin: const EdgeInsets.symmetric(vertical: 40.0),
                           elevation: 10.0,
-                          child: Transform(
-                              transform: Matrix4.rotationY(rotation),
-                              child: Image(
-                                  image: AssetImage(books[index].image),
-                                  fit: BoxFit.fill,
-                                  height: h * 0.45,
-                                  width: w * 0.65))));
+                          child: Image(
+                            image: AssetImage(books[index].image),
+                            fit: BoxFit.fill,
+                            height: h * 0.45,
+                            width: w * 0.65,
+                          ),
+                        ),
+                      ));
                 })));
   }
 
@@ -174,29 +178,24 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
         Tween<double>(begin: 1.0, end: 1.7).animate(_animationController);
   }
 
-  _onPageChanged(int page) {
-    _controller.animateToPage(page,
-        duration: const Duration(milliseconds: 600),
-        curve: Curves.fastOutSlowIn);
-  }
-
-  _opedDetailsPage(int index) {
+  _openDetailsPage(int index) {
     //start image scale animation
     _animationController.forward();
 
     //navigate to next page with fade animation
     Navigator.of(context)
         .push(PageRouteBuilder(
-        transitionDuration: const Duration(seconds: 1),
-        reverseTransitionDuration: const Duration(seconds: 1),
-        pageBuilder: (context, animation, secondaryAnimation) {
-          return FadeTransition(
-              opacity: animation,
-              child: DetailsScreen(
-                book: books[index],
-              ));
-        }))
-        .then((value) => _animationController.reset()); //here we reset image scale again
-
+            transitionDuration: const Duration(seconds: 1),
+            reverseTransitionDuration: const Duration(seconds: 1),
+            pageBuilder: (context, animation, secondaryAnimation) {
+              return FadeTransition(
+                  opacity: animation,
+                  child: DetailsScreen(
+                    book: books[index],
+                  ));
+            }))
+        .then((_) {
+      if (mounted) _animationController.reset();
+    });
   }
 }
