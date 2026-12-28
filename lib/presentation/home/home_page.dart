@@ -5,7 +5,7 @@ import 'package:bookio_app/shared/functions.dart';
 import 'package:material_ui/material_ui.dart';
 
 class HomePage extends StatefulWidget {
-  const HomePage({Key? key}) : super(key: key);
+  const HomePage({super.key});
 
   @override
   State<HomePage> createState() => _HomePageState();
@@ -77,7 +77,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
         });
   }
 
-  Widget _itemBuilder(context, index, value) {
+  Widget _itemBuilder(BuildContext context, int index, double value) {
     // Scrollable: the card, the details and the chips together are taller than a
     // phone screen, and the fixed Column with a Spacer overflowed by 28 pixels.
     return SingleChildScrollView(
@@ -90,7 +90,7 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
         ]));
   }
 
-  Widget _bookWidget(context, int index, double value) {
+  Widget _bookWidget(BuildContext context, int index, double value) {
     final w = MediaQuery.of(context).size.width;
     final h = MediaQuery.of(context).size.height;
     final offset = index - value;
@@ -171,14 +171,14 @@ class _HomePageState extends State<HomePage> with TickerProviderStateMixin {
   }
 
   //functions
-  _initTransitionAnimation() {
+  void _initTransitionAnimation() {
     _animationController = AnimationController(
         vsync: this, duration: const Duration(milliseconds: 800));
     _animation =
         Tween<double>(begin: 1.0, end: 1.7).animate(_animationController);
   }
 
-  _openDetailsPage(int index) {
+  void _openDetailsPage(int index) {
     //start image scale animation
     _animationController.forward();
 

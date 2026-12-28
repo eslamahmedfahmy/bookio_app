@@ -7,7 +7,7 @@ import 'package:material_ui/material_ui.dart';
 class DetailsScreen extends StatefulWidget {
   final Book book;
 
-  const DetailsScreen({required this.book, Key? key}) : super(key: key);
+  const DetailsScreen({required this.book, super.key});
 
   @override
   State<DetailsScreen> createState() => _DetailsScreenState();
@@ -125,7 +125,7 @@ class _DetailsScreenState extends State<DetailsScreen>
 
   //--functions
   //initialize Animation for make Image Move Right And Left
-  _initPictureAnimation() {
+  void _initPictureAnimation() {
     _animationController =
         AnimationController(vsync: this, duration: const Duration(seconds: 5));
     _animation =
